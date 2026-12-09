@@ -177,6 +177,47 @@
       scrollbar-color: #475569 transparent;
     }
 
+    /* --- CUSTOM SCROLLBAR (Desain Main App) --- */
+    ::-webkit-scrollbar {
+      width: 14px;
+      height: 14px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--surface-2);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background-color: #cbd5e1;
+      border-radius: 99px;
+      border: 4px solid var(--surface-2);
+      background-clip: padding-box;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: #94a3b8;
+    }
+
+    .dark ::-webkit-scrollbar-track {
+      background: #0f1522;
+    }
+
+    .dark ::-webkit-scrollbar-thumb {
+      background-color: #475569;
+      border: 4px solid #0f1522;
+      border-radius: 99px;
+      background-clip: padding-box;
+    }
+
+    .dark ::-webkit-scrollbar-thumb:hover {
+      background-color: #64748b;
+    }
+
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: #475569 transparent;
+    }
+
     .dark {
       --bg: #0b0f19;
       --surface: #141c2e;
@@ -245,6 +286,30 @@
 
     .dark .wa-hint {
       color: #38bdf8 !important;
+    }
+
+    .dark .badge-wa {
+      background: #063f2d !important;
+      color: #34d399 !important;
+      border-color: #10b981 !important;
+    }
+
+    .dark .wa-phone-input {
+      background: var(--surface) !important;
+      color: var(--text-1) !important;
+      border-color: var(--border) !important;
+    }
+
+    .dark .status-other {
+      background: var(--blue-light) !important;
+      color: var(--blue) !important;
+      border-color: var(--blue-mid) !important;
+    }
+
+    .dark .status-pending {
+      background: #452a0a !important;
+      color: #fbbf24 !important;
+      border-color: #78350f !important;
     }
     .dark .badge-wa {
       background: #063f2d !important;     
@@ -400,10 +465,76 @@
       border-color: var(--border) !important;
     }
 
-    .dark .settings-note-preview.chapel-default-note{
+    .dark .settings-note-preview.chapel-default-note {
       background: #063f2d !important;
       color: #34d399 !important;
       border-color: #065f46 !important;
+    }
+
+    .dark .upload-card.uploaded {
+      background: var(--surface) !important;
+      border-color: var(--border) !important;
+    }
+
+    .dark .upload-card.uploaded .upload-zone {
+      background: var(--surface-2) !important;
+      border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    }
+
+    .dark .upload-card.uploaded .upload-card-title,
+    .dark .upload-card.uploaded .upload-card-status.ready {
+      color: var(--text-1) !important;
+    }
+
+    .dark .upload-card.uploaded .upload-card-title i {
+      color: #34d399 !important;
+    }
+
+    .dark .upload-status .upload-next {
+      color: var(--text-1) !important;
+    }
+
+    .dark .upload-status .upload-next i {
+      color: #34d399 !important;
+    }
+
+    /* --- Perbaikan warna Kartu "Selesai" (Done) pada Dark Mode --- */
+    .dark .bcard.done {
+      background: var(--surface) !important;
+      border-color: #065f46 !important;
+      opacity: 0.7 !important;
+    }
+
+    .dark .bcard.done:hover {
+      border-color: #10b981 !important;
+      opacity: 1 !important;
+    }
+
+    .dark .bcard.done .bcard-icon {
+      background: #063f2d !important;
+      color: #34d399 !important;
+    }
+
+    .dark .bcard.done .chip {
+      background: #063f2d !important;
+      color: #a7f3d0 !important;
+      border-color: #065f46 !important;
+    }
+
+    .dark .bcard.done .btn-done {
+      background: #063f2d !important;
+      color: #34d399 !important;
+      border-color: #059669 !important;
+    }
+
+    .dark .bcard.done .btn-done:hover {
+      background: #064e3b !important;
+      color: #6ee7b7 !important;
+      border-color: #10b981 !important;
+    }
+
+    .dark .bcard.done .bcard-title {
+      color: var(--text-3) !important;
     }
 
     body {
@@ -453,19 +584,19 @@
       font-size: 10.5px;
       font-weight: 600;
       line-height: 1.2;
-      border: 1px solid transparent
+      border: 1px solid transparent;
     }
 
     .status-pending {
       background: #fff7e6;
       color: #9a6700;
-      border-color: #f2d28b
+      border-color: #f2d28b;
     }
 
     .status-other {
       background: #eef5ff;
       color: #245a93;
-      border-color: #bfd5ef
+      border-color: #bfd5ef;
     }
 
     .topbar-spacer {
@@ -663,7 +794,6 @@
         grid-template-columns: 1fr;
       }
     }
-
 
     .main {
       max-width: 780px;
@@ -1933,7 +2063,6 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-
       .modal-overlay,
       .modal-box {
         transition: none !important;
@@ -1969,9 +2098,7 @@
         width: 100%;
         justify-content: center;
       }
-    }
 
-    @media (max-width:520px) {
       .main {
         padding: 16px 12px 50px;
       }
@@ -1988,13 +2115,13 @@
     }
 
     .single-file-warning {
-      margin-top: 10px
+      margin-top: 10px;
     }
 
     .upload-status .btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center
+      justify-content: center;
     }
   </style>
 </head>
@@ -2348,6 +2475,7 @@
       "GMS Surabaya Selatan - Eaglekidz 2",
       "GMS Surabaya Pusat Utara - Eaglekidz 3"
     ];
+
     function syncDefaultNoteStrings() {
       DEFAULT_TEMPLATE_NOTE_TEXT = t('defaultOptionalNote');
       DEFAULT_CHAPEL_NOTE_TEXT = t('defaultChapelNote');
@@ -2374,55 +2502,51 @@
     }
 
     function saveSessionData() {
-  try {
-    var sessionData = {
-      room: uploadedRoomFile,
-      event: uploadedEventFile,
-      // doneSet harus diubah jadi Array agar bisa di-stringify ke JSON
-      done: Array.from(doneSet) 
-    };
-    localStorage.setItem('toolsKonfirmasiSession', JSON.stringify(sessionData));
-  } catch (e) {
-    console.warn("Gagal menyimpan ke LocalStorage (mungkin ukuran file terlalu besar):", e);
-  }
-}
-
-function loadSessionData() {
-  try {
-    var raw = localStorage.getItem('toolsKonfirmasiSession');
-    if (!raw) return;
-    
-    var data = JSON.parse(raw);
-    var hasData = false;
-    
-    if (data.room) { uploadedRoomFile = data.room; hasData = true; }
-    if (data.event) { uploadedEventFile = data.event; hasData = true; }
-    if (data.done) { doneSet = new Set(data.done); }
-
-    if (hasData) {
-      renderUploadStatus();
-      // Langsung proses dan tampilkan list jika ada data
-      processUploadedFiles(true); 
-
-      document.querySelectorAll('.bcard').forEach(function(card) {
-        var idx = Number(card.dataset.idx);
-        // Jika index kartu ini ada di memori yang sudah selesai
-        if (doneSet.has('s:' + idx)) {
-          card.classList.add('done'); // Beri warna hijau
-          var doneBtn = card.querySelector('.btn-done');
-          if (doneBtn) {
-            // Ubah ikon tombol menjadi centang penuh
-            doneBtn.innerHTML = '<i class="ti ti-circle-check-filled" style="font-size:13px"></i> ' + escHtml(t('markDone'));
-          }
-        }
-      });
-      sortBookingList();
-      updateDoneCount();
+      try {
+        var sessionData = {
+          room: uploadedRoomFile,
+          event: uploadedEventFile,
+          done: Array.from(doneSet)
+        };
+        localStorage.setItem('toolsKonfirmasiSession', JSON.stringify(sessionData));
+      } catch (e) {
+        console.warn("Gagal menyimpan ke LocalStorage (mungkin ukuran file terlalu besar):", e);
+      }
     }
-  } catch (e) {
-    console.warn("Gagal memuat sesi sebelumnya:", e);
-  }
-}
+
+    function loadSessionData() {
+      try {
+        var raw = localStorage.getItem('toolsKonfirmasiSession');
+        if (!raw) return;
+
+        var data = JSON.parse(raw);
+        var hasData = false;
+
+        if (data.room) { uploadedRoomFile = data.room; hasData = true; }
+        if (data.event) { uploadedEventFile = data.event; hasData = true; }
+        if (data.done) { doneSet = new Set(data.done); }
+
+        if (hasData) {
+          renderUploadStatus();
+          processUploadedFiles(true);
+
+          document.querySelectorAll('.bcard').forEach(function (card) {
+            var idx = Number(card.dataset.idx);
+            if (doneSet.has('s:' + idx)) {
+              card.classList.add('done');
+              var doneBtn = card.querySelector('.btn-done');
+              if (doneBtn) {
+                doneBtn.innerHTML = '<i class="ti ti-circle-check-filled" style="font-size:13px"></i> ' + escHtml(t('markDone'));
+              }
+            }
+          });
+          sortBookingList();
+          updateDoneCount();
+        }
+      } catch (e) {
+        console.warn("Gagal memuat sesi sebelumnya:", e);
+      }
+    }
 
     function saveNoteSettings() {
       var optional = (document.getElementById('settingOptionalNote').value || '').trim();
@@ -2527,6 +2651,7 @@ function loadSessionData() {
       var d2 = new Date(t);
       return isNaN(d2.getTime()) ? null : d2;
     }
+
     function fmtDate(s) {
       var d = excelDate(s); if (!d) return '';
       if (!window.ToolI18n) return d.toLocaleDateString();
@@ -2534,6 +2659,7 @@ function loadSessionData() {
       var MONTHS = ToolI18n.getMonths();
       return DAYS[d.getDay()] + ', ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
     }
+
     function fmtTime(s) {
       if (s instanceof Date) return s.getHours().toString().padStart(2, '0') + ':' + s.getMinutes().toString().padStart(2, '0');
       if (typeof s === 'number') {
@@ -2545,27 +2671,50 @@ function loadSessionData() {
       var d = excelDate(s);
       return d ? d.getHours().toString().padStart(2, '0') + ':' + d.getMinutes().toString().padStart(2, '0') : '';
     }
-    function extractPhone(t) { if (!t) return ''; var m = String(t).match(/\(?(08\d{7,11})\)?/); if (m) return m[1].replace(/^0/, ''); m = String(t).match(/\(?(62\d{8,12})\)?/); if (m) return m[1].replace(/^62/, ''); return ''; }
-    function extractPeserta(text) { if (!text) return ''; var m = String(text).match(/(\d+)\s*orang/i); return m ? m[1] + t('peopleSuffix') : ''; }
+
+    function extractPhone(t) {
+      if (!t) return '';
+      var m = String(t).match(/\(?(08\d{7,11})\)?/);
+      if (m) return m[1].replace(/^0/, '');
+      m = String(t).match(/\(?(62\d{8,12})\)?/);
+      if (m) return m[1].replace(/^62/, '');
+      return '';
+    }
+
+    function extractPeserta(text) {
+      if (!text) return '';
+      var m = String(text).match(/(\d+)\s*orang/i);
+      return m ? m[1] + t('peopleSuffix') : '';
+    }
+
     function clean(v) { return String(v == null ? '' : v).trim(); }
     function formKey(v) { return clean(v).toLowerCase(); }
-    function getEventRequest(b) {
-      return null;
+    function getEventRequest(b) { return null; }
+
+    function getStartTime(b) {
+      return clean(b['Waktu Mulai'] || b['Waktu Mulai Acara']);
     }
+
+    function getEndTime(b) {
+      return clean(b['Waktu Akhir'] || b['Waktu Selesai Acara']);
+    }
+
     function getLocation(b) {
       var gereja = clean(b['Gereja']);
       var ruang = clean(b['Lokasi']);
       if (ruang.toLowerCase() === 'other venue') {
-        var other = clean(b['Lokasi Lainnya']);
-        if (other) return gereja ? (gereja + ' - ' + other) : other;
+        var other = clean(b['Tempat Lain'] || b['Lokasi Lainnya']);
+        if (other && other !== '-') return gereja ? (gereja + ' - ' + other) : other;
       }
       if (gereja && ruang) return gereja + ' - ' + ruang;
       return gereja || ruang;
     }
+
     function getPeserta(b) {
       var preferredKeys = [
         'number of participants',
         'jumlah peserta',
+        'target kedatangan jemaat',
         'perkiraan jumlah peserta'
       ];
       var headers = Object.keys(b || {});
@@ -2576,7 +2725,7 @@ function loadSessionData() {
         });
         if (actualKey !== undefined) {
           var value = b[actualKey];
-          if (value !== null && value !== undefined && String(value).trim() !== '') {
+          if (value !== null && value !== undefined && String(value).trim() !== '' && String(value).trim() !== '-') {
             var p = clean(value);
             return /orang|people|personen|人|personnes|personen|명/i.test(p) ? p : p + t('peopleSuffix');
           }
@@ -2584,11 +2733,15 @@ function loadSessionData() {
       }
       return extractPeserta(b['Deskripsi Acara'] || '');
     }
+
     function getDescription(b) { return clean(b['Deskripsi Acara']); }
+
     function getPhone(b) {
-      var p = clean(b['Nomor HP']);
+      var p = clean(b['Nomor Telepon (WA)'] || b['Nomor HP']);
+      if (!p || p === '-') return '';
       return extractPhone(p) || p.replace(/^0/, '').replace(/\D/g, '');
     }
+
     function escHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
     function setStep(n) {
@@ -2640,11 +2793,14 @@ function loadSessionData() {
       }
 
       var isEvent =
+        has('Target Kedatangan Jemaat') ||
         has('Perkiraan Jumlah Peserta') ||
         has('Hanya Ruangan') ||
         has('Jenis Acara') ||
-        has('Persetujuan General Affair') ||
         has('Persetujuan Production');
+
+      var hasTimeCols = (has('Waktu Mulai') && has('Waktu Akhir')) || (has('Waktu Mulai Acara') && has('Waktu Selesai Acara'));
+      var hasPhoneCol = has('Nomor Telepon (WA)') || has('Nomor HP');
 
       var isRoom =
         has('Tanggal Booking') ||
@@ -2652,13 +2808,13 @@ function loadSessionData() {
         has('Begin') ||
         has('End') ||
         (has('Nama Acara') && has('Tanggal Mulai Acara') &&
-          has('Waktu Mulai Acara') && has('Waktu Selesai Acara') &&
-          has('Nama PIC') && has('Nomor HP') && !isEvent);
+          hasTimeCols && has('Nama PIC') && hasPhoneCol && !isEvent);
 
       if (isEvent) return 'event';
       if (isRoom) return 'room';
       return null;
     }
+
     function renderUploadStatus() {
       var el = document.getElementById('uploadStatus');
       var roomEl = document.getElementById('roomUploadStatus');
@@ -2685,22 +2841,20 @@ function loadSessionData() {
       if (el) {
         el.style.display = 'block';
         if (roomOk && eventOk) {
-          // 1. Pindah warna hijau hanya untuk ikon saja, teks biarkan default agar bisa diatur CSS
           el.innerHTML = '<div class="upload-next"><i class="ti ti-check" style="color:var(--green)"></i> ' + escHtml(t('uploadBothComplete')) + '</div>' +
-            // 2. Ubah class tombol di bawah ini menjadi btn-primary
             '<button type="button" class="btn btn-primary" style="margin-top:12px" onclick="processUploadedFiles(false)">' + escHtml(t('continue')) + '</button>';
         } else if (roomOk || eventOk) {
           var missing = roomOk ? t('eventRequest') : t('roomBooking');
           el.innerHTML = '<div class="upload-next"><i class="ti ti-info-circle"></i> ' +
             escHtml(roomOk ? t('uploadRoomPartial') : t('uploadEventPartial')) + ' ' +
             escHtml(t('uploadMissingFile', { type: missing })) + '</div>' +
-            // 3. Ubah class tombol di bawah ini menjadi btn-primary juga
             '<button type="button" class="btn btn-primary" style="margin-top:12px" onclick="processUploadedFiles(true)">' + escHtml(t('continueOneFile')) + '</button>';
         } else {
           el.innerHTML = '<div class="upload-next"><i class="ti ti-info-circle"></i> ' + escHtml(t('uploadNeedOne')) + '</div>';
         }
       }
     }
+
     function getGeneralAffairsStatus(row) {
       var keys = ['Persetujuan General Affairs', 'Persetujuan General Affair'];
       for (var i = 0; i < keys.length; i++) {
@@ -2710,29 +2864,39 @@ function loadSessionData() {
       }
       return '';
     }
+
     function getApplicantCancellationStatus(row) {
-      var keys = ['Status Pembatalan Pemohon', 'Applicant Cancellation Status'];
+      var keys = ['Pembatalan', 'Status Pembatalan Pemohon', 'Applicant Cancellation Status'];
       for (var i = 0; i < keys.length; i++) {
         var wanted = keys[i].toLowerCase();
         var actual = Object.keys(row || {}).find(function (k) { return String(k).trim().toLowerCase().replace(/\s+/g, ' ') === wanted; });
-        if (actual !== undefined) return clean(row[actual]);
+        if (actual !== undefined) {
+          var val = clean(row[actual]);
+          return val === '-' ? '' : val;
+        }
       }
       return '';
     }
-    function shouldHideBookingByApproval(row) { 
-      var gaStatus = getGeneralAffairsStatus(row).trim().toLowerCase().replace(/\s+/g, ' '); 
-      var appStatus = getApplicantCancellationStatus(row).trim().toLowerCase().replace(/\s+/g, ' '); 
-      
-      var isGaCanceled = gaStatus === 'canceled' || gaStatus === 'rejected';
-      var isAppCanceled = appStatus === 'cancel' || appStatus === 'canceled' || appStatus === 'batal';
-      
-      return isGaCanceled || isAppCanceled; 
+
+    function shouldHideBookingByApproval(row) {
+      var gaStatus = getGeneralAffairsStatus(row).trim().toLowerCase().replace(/\s+/g, ' ');
+      var appStatus = getApplicantCancellationStatus(row).trim().toLowerCase().replace(/\s+/g, ' ');
+
+      var isGaCanceled = gaStatus === 'canceled' || gaStatus === 'rejected' || gaStatus === 'dibatalkan' || gaStatus === 'ditolak';
+      var isAppCanceled = appStatus === 'cancel' || appStatus === 'canceled' || appStatus === 'batal' || appStatus === 'dibatalkan';
+
+      return isGaCanceled || isAppCanceled;
     }
+
     function approvalStatusBadge(row) {
-      var status = getGeneralAffairsStatus(row); if (!status) return '';
-      if (status.toLowerCase().replace(/\s+/g, ' ') === 'pending approval') return '<span class="status-badge status-pending">' + escHtml(t('pendingApproval')) + '</span>';
+      var status = getGeneralAffairsStatus(row); if (!status || status === '-') return '';
+      var norm = status.toLowerCase().replace(/\s+/g, ' ');
+      if (norm === 'pending approval' || norm === 'menunggu persetujuan') {
+        return '<span class="status-badge status-pending">' + escHtml(t('pendingApproval')) + '</span>';
+      }
       return '<span class="status-badge status-other">' + escHtml(t('statusPrefix')) + ' ' + escHtml(status) + '</span>';
     }
+
     function processUploadedFiles(allowPartial) {
       var hasRoom = !!uploadedRoomFile;
       var hasEvent = !!uploadedEventFile;
@@ -2749,16 +2913,16 @@ function loadSessionData() {
         if (shouldHideBookingByApproval(r)) return false;
         return clean(r['Nama Acara']) &&
           clean(r['Tanggal Mulai Acara']) &&
-          clean(r['Waktu Mulai Acara']) &&
-          clean(r['Waktu Selesai Acara']);
+          getStartTime(r) &&
+          getEndTime(r);
       });
 
       var eventBookings = eventRows.filter(function (r) {
         if (shouldHideBookingByApproval(r)) return false;
         return clean(r['Nama Acara']) &&
           clean(r['Tanggal Mulai Acara']) &&
-          clean(r['Waktu Mulai Acara']) &&
-          clean(r['Waktu Selesai Acara']);
+          getStartTime(r) &&
+          getEndTime(r);
       });
 
       bookings = roomBookings.concat(eventBookings);
@@ -2832,6 +2996,7 @@ function loadSessionData() {
 
       reader.readAsArrayBuffer(file);
     }
+
     function resetUploadInput(inputId) {
       var el = document.getElementById(inputId);
       if (el) el.value = '';
@@ -2851,6 +3016,7 @@ function loadSessionData() {
         bar.classList.remove('show');
       }
     }
+
     function updateDoneCount() {
       var n = doneSet.size;
       document.getElementById('doneCount').textContent = n;
@@ -2874,6 +3040,7 @@ function loadSessionData() {
       document.querySelectorAll('.bcard.selected').forEach(function (c) { c.classList.remove('selected'); });
       updateSelUI();
     }
+
     function confirmSelection() {
       if (!selectedIdx.length) return;
       fillForm(selectedIdx.slice());
@@ -2901,7 +3068,7 @@ function loadSessionData() {
 
       bookings.forEach(function (b, i) {
         var tgl = fmtDate(b['Tanggal Mulai Acara']);
-        var jam = fmtTime(b['Waktu Mulai Acara']) + ' - ' + fmtTime(b['Waktu Selesai Acara']) + ' ' + t('timezone');
+        var jam = fmtTime(getStartTime(b)) + ' - ' + fmtTime(getEndTime(b)) + ' ' + t('timezone');
         var phone = getPhone(b);
         var peserta = getPeserta(b);
         var desc = getDescription(b);
@@ -2915,7 +3082,7 @@ function loadSessionData() {
         card.dataset.searchText = [clean(b['Nama Acara']), clean(b['Nama PIC']), ruangan, desc, getGeneralAffairsStatus(b)].join(' ').toLowerCase();
 
         var descHtml = '';
-        if (desc) {
+        if (desc && desc !== '-') {
           descHtml = '<button id="booking_desc_' + i + '" class="bcard-desc-toggle" onclick="toggleDesc(event,this)">' +
             '<i class="ti ti-info-circle" style="font-size:12px"></i> ' + escHtml(t('showDesc')) + '</button>' +
             '<div class="bcard-desc-box">' + escHtml(desc) + '</div>';
@@ -3013,7 +3180,6 @@ function loadSessionData() {
       }
     }
 
-
     function fillForm(indices) {
       formItems = indices.map(function (idx) {
         var b = bookings[idx];
@@ -3023,11 +3189,11 @@ function loadSessionData() {
           lokasi: getLocation(b),
           resourceOriginal: getLocation(b),
           haritgl: fmtDate(b['Tanggal Mulai Acara']),
-          pukul: fmtTime(b['Waktu Mulai Acara']) + ' - ' + fmtTime(b['Waktu Selesai Acara']) + ' ' + t('timezone'),
+          pukul: fmtTime(getStartTime(b)) + ' - ' + fmtTime(getEndTime(b)) + ' ' + t('timezone'),
           peserta: getPeserta(b),
           catatanManual: '',
           templateOn: false,
-          desc: getDescription(b),
+          desc: getDescription(b) === '-' ? '' : getDescription(b),
           phone: getPhone(b)
         };
       });
@@ -3052,12 +3218,10 @@ function loadSessionData() {
 
     function renderFormItems() {
       var wrap = document.getElementById('multiItems');
-
       wrap.innerHTML = '';
 
       formItems.forEach(function (item, fi) {
         var div = document.createElement('div');
-
         div.className = 'multi-item';
 
         var headHtml = '<div class="multi-item-head">' + '<span class="multi-item-num">' + escHtml(t('eventN', { n: fi + 1 })) + '</span>' + (formItems.length > 1 ? '<button id="f_remove_' + fi + '" class="btn-remove-item" onclick="removeItem(' + fi + ')" title="' + escAttr(t('removeEventTitle')) + '"><i class="ti ti-x"></i></button>' : '') + '</div>';
@@ -3092,20 +3256,17 @@ function loadSessionData() {
 
     function updateItem(fi, field, val) {
       if (formItems[fi]) formItems[fi][field] = val;
-
       buildPreview();
     }
 
     function toggleTemplateNote(fi, checked) {
       if (!formItems[fi]) return;
-
       formItems[fi].templateOn = !!checked;
       buildPreview();
     }
 
     function toggleChapelNote(fi, checked) {
       if (!formItems[fi]) return;
-
       formItems[fi].chapelNoteOn = !!checked;
       buildPreview();
     }
@@ -3127,7 +3288,6 @@ function loadSessionData() {
       });
 
       var n = formItems.length;
-
       document.getElementById('formTitle').textContent = t('formTitleMulti', { count: n });
       document.getElementById('formSubtitle').textContent = '';
       renderFormItems();
@@ -3135,18 +3295,15 @@ function loadSessionData() {
 
       setTimeout(function () {
         var items = document.querySelectorAll('#multiItems .multi-item');
-
         if (items.length) items[items.length - 1].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }, 80);
     }
 
     function removeItem(fi) {
       formItems.splice(fi, 1);
-
       if (!formItems.length) { backToList(); return; }
 
       var n = formItems.length;
-
       document.getElementById('formTitle').textContent = n === 1 ? t('formTitleSingle') : t('formTitleMulti', { count: n });
       document.getElementById('formSubtitle').textContent = n === 1 ? (formItems[0].lokasi || '') : '';
       renderFormItems();
@@ -3155,11 +3312,9 @@ function loadSessionData() {
 
     function onInisialInput() {
       var val = document.getElementById('fInisial').value.toUpperCase().trim();
-
       document.getElementById('fInisial').value = val;
 
       var badge = document.getElementById('inisialBadge');
-
       if (val) { badge.textContent = '-' + val + '-'; badge.style.display = 'inline-flex'; } else badge.style.display = 'none';
 
       buildPreview();
@@ -3199,21 +3354,17 @@ function loadSessionData() {
       msg += '\n' + t('msgAskNoChange') + '\n' + t('msgPleaseConfirm') + '\n\n' + t('msgThanks') + '\n' + t('msgBlessing') + '\n\n-' + inisial + '-';
 
       document.getElementById('preview').textContent = msg;
-
       return msg;
     }
 
     function kirimWA() {
       var raw = document.getElementById('fNowa').value.trim().replace(/^0/, '').replace(/\D/g, '');
-
       if (!raw) { showAlertModal(t('alertNeedWa')); return; }
-
       window.open('https://wa.me/62' + raw + '?text=' + encodeURIComponent(buildPreview()), '_blank');
     }
 
     function showToast(text) {
       var toast = document.getElementById('toast');
-
       document.getElementById('toastMsg').textContent = text;
       toast.classList.add('show');
       setTimeout(function () { toast.classList.remove('show'); }, 2500);
@@ -3221,7 +3372,6 @@ function loadSessionData() {
 
     function copyMsg() {
       var msg = buildPreview();
-
       function show() { showToast(t('copySuccess')); }
 
       if (navigator.clipboard) navigator.clipboard.writeText(msg).then(show);
@@ -3230,7 +3380,6 @@ function loadSessionData() {
 
     function confirmMarkAllDone() {
       var indices = formItems.map(function (it) { return it.idx; }).filter(function (idx) { return idx !== -1 && !doneSet.has('s:' + idx); });
-
       if (!indices.length) { showAlertModal(t('alertNoMarkDone')); return; }
 
       document.getElementById('markDoneModalText').textContent = t('confirmMarkDone', { count: indices.length });
@@ -3243,29 +3392,20 @@ function loadSessionData() {
 
     function executeMarkAllDone() {
       var indices = formItems.map(function (it) { return it.idx; }).filter(function (idx) { return idx !== -1 && !doneSet.has('s:' + idx); });
-
       closeMarkDoneModal();
-
       if (!indices.length) return;
 
       var grid = document.getElementById('bookingGrid');
-
       indices.forEach(function (idx) {
         doneSet.add('s:' + idx);
-
         var card = grid.querySelector('.bcard[data-idx="' + idx + '"]');
-
         if (card) {
           card.classList.add('done');
           card.classList.remove('selected');
-
           var btn = card.querySelector('.btn-done');
-
           if (btn) btn.innerHTML = '<i class="ti ti-circle-check-filled" style="font-size:13px"></i> ' + escHtml(t('markDone'));
         }
-
         var pos = selectedIdx.indexOf(idx);
-
         if (pos !== -1) selectedIdx.splice(pos, 1);
       });
 
