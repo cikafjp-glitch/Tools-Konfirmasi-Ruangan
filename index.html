@@ -3420,12 +3420,37 @@
       setTimeout(function () { toast.classList.remove('show'); }, 2500);
     }
 
+   function fallbackCopyText(text, onSuccess) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.left = '-9999px';
+      ta.setAttribute('readonly', '');
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        var ok = document.execCommand('copy');
+        if (ok && onSuccess) onSuccess();
+      } catch (err) {
+        console.error('Fallback copy gagal:', err);
+        showAlertModal('Browser memblokir fitur salin otomatis. Silakan blok teks di kotak preview lalu tekan Ctrl+C.');
+      }
+      document.body.removeChild(ta);
+    }
+
     function copyMsg() {
       var msg = buildPreview();
       function show() { showToast(t('copySuccess')); }
 
-      if (navigator.clipboard) navigator.clipboard.writeText(msg).then(show);
-      else { var ta = document.createElement('textarea'); ta.value = msg; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); show(); }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(msg).then(show).catch(function () {
+          fallbackCopyText(msg, show);
+        });
+      } else {
+        fallbackCopyText(msg, show);
+      }
     }
 
     function confirmMarkAllDone() {
