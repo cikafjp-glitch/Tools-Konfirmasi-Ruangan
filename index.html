@@ -2784,6 +2784,67 @@
     setupUploadZone('roomUploadZone', 'roomXlsxInput', 'room');
     setupUploadZone('eventUploadZone', 'eventXlsxInput', 'event');
 
+    function normalizeRowKeys(row) {
+      var keyMap = {
+        'event name': 'Nama Acara',
+        'start date': 'Tanggal Mulai Acara',
+        'event start date': 'Tanggal Mulai Acara',
+        'start time': 'Waktu Mulai',
+        'event start time': 'Waktu Mulai Acara',
+        'end time': 'Waktu Akhir',
+        'event end time': 'Waktu Selesai Acara',
+        'church': 'Gereja',
+        'location': 'Lokasi',
+        'venue': 'Lokasi',
+        'other venue': 'Tempat Lain',
+        'pic name': 'Nama PIC',
+        'phone number': 'Nomor Telepon (WA)',
+        'phone number (wa)': 'Nomor Telepon (WA)',
+        'whatsapp number': 'Nomor Telepon (WA)',
+        'event description': 'Deskripsi Acara',
+        'description': 'Deskripsi Acara',
+        'general affairs approval': 'Persetujuan General Affairs',
+        'cancellation': 'Pembatalan',
+        'applicant cancellation status': 'Status Pembatalan Pemohon',
+        'target congregation attendance': 'Target Kedatangan Jemaat',
+        'estimated number of participants': 'Perkiraan Jumlah Peserta',
+        'room only': 'Hanya Ruangan',
+        'event type': 'Jenis Acara',
+        'production approval': 'Persetujuan Production',
+        'booking date': 'Tanggal Booking'
+      };
+
+      var normalized = {};
+      Object.keys(row || {}).forEach(function (k) {
+        var cleanKey = String(k || '').trim();
+        var lowerKey = cleanKey.toLowerCase().replace(/\s+/g, ' ');
+        var mappedKey = keyMap[lowerKey] || cleanKey;
+        if (normalized[mappedKey] === undefined || normalized[mappedKey] === '') {
+          normalized[mappedKey] = row[k];
+        }
+      });
+      return normalized;
+    }
+
+    function findHeaderRowIndex(matrix) {
+      var knownHeaders = [
+        'nama acara', 'event name',
+        'tanggal mulai acara', 'start date', 'event start date',
+        'nama pic', 'pic name',
+        'lokasi', 'location', 'venue', 'resource'
+      ];
+      for (var r = 0; r < Math.min(matrix.length, 15); r++) {
+        var rowCells = (matrix[r] || []).map(function (c) {
+          return String(c || '').trim().toLowerCase().replace(/\s+/g, ' ');
+        });
+        var matchCount = rowCells.filter(function (c) {
+          return knownHeaders.indexOf(c) !== -1;
+        }).length;
+        if (matchCount >= 2) return r;
+      }
+      return 0;
+    }
+
     function classifyExcel(data, headers) {
       var cols = (headers && headers.length ? headers : (data[0] ? Object.keys(data[0]) : [])).map(function (x) {
         return String(x || '').trim().toLowerCase().replace(/\s+/g, ' ');
@@ -2792,23 +2853,10 @@
         return cols.indexOf(String(name).toLowerCase().replace(/\s+/g, ' ')) !== -1;
       }
 
-      var isEvent =
-        has('Target Kedatangan Jemaat') ||
-        has('Perkiraan Jumlah Peserta') ||
-        has('Hanya Ruangan') ||
-        has('Jenis Acara') ||
-        has('Persetujuan Production');
-
-      var hasTimeCols = (has('Waktu Mulai') && has('Waktu Akhir')) || (has('Waktu Mulai Acara') && has('Waktu Selesai Acara'));
-      var hasPhoneCol = has('Nomor Telepon (WA)') || has('Nomor HP');
-
-      var isRoom =
-        has('Tanggal Booking') ||
-        has('Resource') ||
-        has('Begin') ||
-        has('End') ||
-        (has('Nama Acara') && has('Tanggal Mulai Acara') &&
-          hasTimeCols && has('Nama PIC') && hasPhoneCol && !isEvent);
+      var isEvent = has('Target Kedatangan Jemaat') || has('Target Congregation Attendance') || has('Perkiraan Jumlah Peserta') || has('Estimated Number of Participants') || has('Hanya Ruangan') || has('Room Only') || has('Jenis Acara') || has('Event Type') || has('Persetujuan Production') || has('Production Approval');
+      var hasTimeCols = ((has('Waktu Mulai') || has('Start Time')) && (has('Waktu Akhir') || has('End Time'))) || ((has('Waktu Mulai Acara') || has('Event Start Time')) && (has('Waktu Selesai Acara') || has('Event End Time')));
+      var hasPhoneCol = has('Nomor Telepon (WA)') || has('Nomor HP') || has('Phone Number') || has('Phone Number (WA)') || has('Whatsapp Number');
+      var isRoom = has('Tanggal Booking') || has('Booking Date') || has('Resource') || has('Begin') || has('End') || ((has('Nama Acara') || has('Event Name')) && (has('Tanggal Mulai Acara') || has('Start Date') || has('Event Start Date')) && hasTimeCols && (has('Nama PIC') || has('PIC Name')) && hasPhoneCol && !isEvent);
 
       if (isEvent) return 'event';
       if (isRoom) return 'room';
@@ -2961,8 +3009,10 @@
           var ws = wb.Sheets[wb.SheetNames[0]];
 
           var matrix = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '', raw: true });
-          var headers = (matrix[0] || []).map(function (x) { return String(x || '').trim(); });
-          var data = XLSX.utils.sheet_to_json(ws, { defval: '', raw: true });
+          var headerRowIdx = findHeaderRowIndex(matrix);
+          var headers = (matrix[headerRowIdx] || []).map(function (x) { return String(x || '').trim(); });
+          var rawData = XLSX.utils.sheet_to_json(ws, { range: headerRowIdx, defval: '', raw: true });
+          var data = rawData.map(normalizeRowKeys);
 
           var detected = classifyExcel(data, headers);
 
